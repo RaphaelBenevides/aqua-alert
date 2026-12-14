@@ -1,5 +1,7 @@
 # AQUA ALERT — Monitoramento Inteligente de Enchentes
 
+[![CI](https://github.com/RaphaelBenevides/aqua-alert/actions/workflows/ci.yml/badge.svg)](https://github.com/RaphaelBenevides/aqua-alert/actions/workflows/ci.yml)
+
 Aplicação web da Global Solution FIAP 2026.2 (CitizenTech) para as disciplinas **Front-end Design** e **Web Development** — Engenharia de Software, 1º ano.
 
 ## Ficha da CitizenTech
