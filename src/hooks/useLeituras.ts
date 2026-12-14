@@ -16,7 +16,7 @@ function useLeituras() {
 
         try {
             await buscar('/leituras', setLeituras)
-        } catch (error) {
+        } catch {
             setErro('Não foi possível carregar as leituras. Verifique a conexão com a API.')
         }
         setIsLoading(false)
@@ -32,7 +32,7 @@ function useLeituras() {
                 await deletar(`/leituras/${id}`)
                 alert('Leitura apagada com sucesso!')
                 carregarLeituras()
-            } catch (error) {
+            } catch {
                 alert('Erro ao apagar a leitura!')
             }
         }

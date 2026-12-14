@@ -36,10 +36,10 @@ export function orientacao(status: string) {
 }
 
 export function validarLeitura(leitura: Leitura) {
-    if (leitura.local.length < 3) {
+    if (leitura.local.trim().length < 3) {
         return 'Informe o local monitorado (mínimo 3 letras).'
     }
-    if (leitura.bairro.length < 3) {
+    if (leitura.bairro.trim().length < 3) {
         return 'Informe o bairro (mínimo 3 letras).'
     }
     if (leitura.nivelAgua < 0 || leitura.nivelAgua > 500) {
