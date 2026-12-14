@@ -13,7 +13,7 @@ Aplicação web da Global Solution FIAP 2026.2 (CitizenTech) para as disciplinas
 | **Como funciona** | Um sensor mede o nível da água e a chuva (e a aplicação também consulta a chuva real pela API Open-Meteo); o sistema classifica o risco em Normal, Atenção ou Perigo; a aplicação web mostra os níveis, os alertas e o histórico de ocorrências. |
 | **O que cada parte faz** | Edge Computing & Computer Systems (Sensor): simula no ESP32 os sensores de nível da água e de chuva, faz a média das leituras, descarta leituras inválidas, classifica o risco e aciona LEDs e buzzer conforme o estado, enviando cada leitura no mesmo formato usado pelo site · Computational Thinking with Python (Lógica): recebe as leituras do sensor (digitadas ou importadas do Wokwi), classifica o risco em Normal, Atenção ou Perigo com a mesma regra do site, guarda o histórico em JSON, mostra resumo e filtros por estado e simula a subida da água com o modelo da Matemática · Front-end Design e Web Development (este repositório): interface e interação com o cidadão · Differentiated Problem Solving (Matemática): modela a subida do nível da água ao longo do tempo, usando limites, derivadas para calcular a taxa de variação e integrais para determinar o aumento acumulado · Software & Total Experience Design (Experiência): define o problema, o escopo, os requisitos e regras de negócio, o diagrama de casos de uso, o protótipo das telas e o roadmap da solução · Storytelling & Inspiração Empreendedora (Pitch): apresenta, em um vídeo de até 3 minutos, a história do problema das enchentes no Ipiranga, a solução AQUA ALERT e quem ela ajuda, acompanhado de um e-mail de apresentação do projeto |
 | **Link do repositório** | https://github.com/RaphaelBenevides/aqua-alert |
-| **Link do deploy** | https://aqua-alert-sigma.vercel.app |
+| **Link do deploy** | https://aqua-alert-vert.vercel.app |
 | **Indicador de impacto** | Número de alertas emitidos antes de o ponto atingir o estado de Perigo; tempo de antecedência do aviso. |
 | **ODS conectados** | ODS 11 (Cidades sustentáveis), ODS 13 (Ação contra a mudança do clima), ODS 9 (Inovação e infraestrutura) |
 
@@ -89,7 +89,7 @@ A API do projeto já está configurada. Os passos abaixo só são necessários p
 1. Entre em https://mockapi.io e crie um projeto (ex.: `aqua-alert`, prefixo `/api/v1`).
 2. Crie um recurso chamado **`leituras`** com os campos:
    - `local` (String), `bairro` (String), `nivelAgua` (Number), `chuva` (Number), `dataHora` (String), `observacao` (String)
-3. Copie o endereço do projeto (algo como `https://xxxx.mockapi.io/api/v1`) e coloque no `baseURL` do arquivo `src/services/Service.ts`.
+3. Copie o endereço do projeto (algo como `https://xxxx.mockapi.io/api/v1`), copie o arquivo `.env.example` para `.env` e coloque o endereço em `VITE_API_URL`. Sem o `.env`, o projeto usa a API do grupo.
 
 ## Instalação e execução
 
@@ -107,16 +107,53 @@ Outros comandos:
 ```bash
 npm run build     # gera a versão de produção na pasta dist
 npm run preview   # testa a versão de produção
-npm run lint      # verifica o código
+npm run lint      # verifica o código (oxlint)
+npm run typecheck # verifica a tipagem (TypeScript)
+npm test          # roda os testes automatizados (Vitest)
 ```
+
+## Testes automatizados
+
+Testes com **Vitest** e **React Testing Library** (ambiente jsdom), focados nas regras que mais importam para o morador:
+
+| Arquivo | O que verifica |
+|---|---|
+| `src/utils/risco.test.ts` | Limites de Normal / Atenção / Perigo, resposta do sistema, orientação e validação do formulário |
+| `src/utils/clima.test.ts` | Bairros, conversão da chuva da Open-Meteo para mm/h e descrição do tempo |
+| `src/hooks/useLeituras.test.tsx` | Resumo por estado, filtro e mensagem de erro quando a API falha (API simulada com `vi.mock`) |
+| `src/components/badgestatus/BadgeStatus.test.tsx` | Cor do selo de cada estado |
+
+Os testes de validação encontraram um caso real: um local preenchido só com espaços passava na validação. A regra agora ignora os espaços.
+
+## Integração contínua
+
+A cada push na `main` e em cada pull request, o GitHub Actions (`.github/workflows/ci.yml`) instala as dependências e roda lint, verificação de tipagem, testes e build.
+
+## Arquitetura
+
+```mermaid
+flowchart LR
+    P[Páginas] --> C[Componentes visuais]
+    P --> H[Custom hooks]
+    H --> U[utils: regras de risco e validação]
+    H --> S[services]
+    S -->|Axios| M[(MockAPI: CRUD de leituras)]
+    S -->|Axios| O[(Open-Meteo: chuva real)]
+```
+
+Os componentes visuais não acessam a API: a busca e o envio de dados ficam nos hooks e services, e as regras de negócio ficam em `utils`, o que permite testá-las sem a interface.
 
 ## Deploy
 
-Projeto publicado na Vercel: https://aqua-alert-sigma.vercel.app
+Projeto publicado na Vercel: https://aqua-alert-vert.vercel.app
 
 1. Em https://vercel.com, clique em **Add New → Project** e importe o repositório do GitHub.
 2. Framework: **Vite** (detectado automaticamente). Clique em **Deploy**.
 3. O arquivo `vercel.json` faz as rotas (`/leituras`, `/sobre`...) funcionarem ao recarregar a página.
+
+## Minha participação
+
+Raphael dos Santos Benevides ficou responsável pelas disciplinas de Front-end Design e Web Development: desenvolvimento da aplicação React, integração com as APIs e versionamento do repositório.
 
 ## Uso de IA
 

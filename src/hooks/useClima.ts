@@ -18,7 +18,7 @@ function useClima(nomeBairro: string) {
 
         try {
             await buscarClima(bairro.latitude, bairro.longitude, setClima)
-        } catch (error) {
+        } catch {
             setErro('Não foi possível consultar a chuva agora.')
         }
         setIsLoading(false)

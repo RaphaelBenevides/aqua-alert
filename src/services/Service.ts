@@ -1,21 +1,21 @@
 import axios from "axios";
 
 const api = axios.create({
-    baseURL: 'https://6af77929e844c7ff741c7c5a.mockapi.io/api/v1'
+    baseURL: import.meta.env.VITE_API_URL ?? 'https://6af77929e844c7ff741c7c5a.mockapi.io/api/v1'
 })
 
-export const buscar = async (url: string, setDados: Function) => {
-    const resposta = await api.get(url)
+export const buscar = async <T,>(url: string, setDados: (dados: T) => void) => {
+    const resposta = await api.get<T>(url)
     setDados(resposta.data)
 }
 
-export const cadastrar = async (url: string, dados: Object, setDados: Function) => {
-    const resposta = await api.post(url, dados)
+export const cadastrar = async <T,>(url: string, dados: object, setDados: (dados: T) => void) => {
+    const resposta = await api.post<T>(url, dados)
     setDados(resposta.data)
 }
 
-export const atualizar = async (url: string, dados: Object, setDados: Function) => {
-    const resposta = await api.put(url, dados)
+export const atualizar = async <T,>(url: string, dados: object, setDados: (dados: T) => void) => {
+    const resposta = await api.put<T>(url, dados)
     setDados(resposta.data)
 }
 

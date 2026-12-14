@@ -27,7 +27,7 @@ function useFormLeitura(id: string | undefined) {
 
         try {
             await buscar(`/leituras/${id}`, setLeitura)
-        } catch (error) {
+        } catch {
             alert('Leitura não encontrada!')
             retornar()
         }
@@ -94,7 +94,7 @@ function useFormLeitura(id: string | undefined) {
                     alert('Leitura cadastrada com sucesso!')
                 }
                 retornar()
-            } catch (error) {
+            } catch {
                 alert('Erro ao salvar a leitura!')
             }
             setIsLoading(false)
