@@ -21,13 +21,11 @@
 
 ## Integrantes
 
-| Nome completo | RM |
-|---|---|
-| Alessandro Malarenko Scarcella | RM567769 |
-| Felipe Medino Neves | RM573287 |
-| Felipe Satio Machado Morita | RM568859 |
-| Lucas Rodrigo Gomes Pinheiro | RM572580 |
-| Raphael dos Santos Benevides | RM573378 |
+- Alessandro Malarenko Scarcella
+- Felipe Medino Neves
+- Felipe Satio Machado Morita
+- Lucas Rodrigo Gomes Pinheiro
+- Raphael dos Santos Benevides
 
 ## Funcionalidades
 
