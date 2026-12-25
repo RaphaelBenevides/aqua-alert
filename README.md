@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/RaphaelBenevides/aqua-alert/actions/workflows/ci.yml/badge.svg)](https://github.com/RaphaelBenevides/aqua-alert/actions/workflows/ci.yml)
 
-Aplicação web da Global Solution FIAP 2026.2 (CitizenTech) para as disciplinas **Front-end Design** e **Web Development** — Engenharia de Software, 1º ano.
+**Projeto Interdisciplinar da FIAP** (Global Solution 2026.2, CitizenTech), em equipe de 5 pessoas: sistema de monitoramento de enchentes que classifica o risco em Normal, Atenção ou Perigo, a partir do nível da água e da chuva. Este repositório atende às disciplinas **Front-end Design** e **Web Development** (Engenharia de Software, 1º ano).
 
 ## Ficha da CitizenTech
 
@@ -31,7 +31,7 @@ Aplicação web da Global Solution FIAP 2026.2 (CitizenTech) para as disciplinas
 
 ## Funcionalidades
 
-- **Chuva real agora** (API Open-Meteo): o Início mostra a chuva (mm/h) e a temperatura do bairro escolhido, classifica o risco e pode ser atualizado a qualquer momento pelo botão de atualizar. Se estiver chovendo forte de verdade, o painel muda para Atenção ou Perigo.
+- **Chuva real agora** (API Open-Meteo): o Início mostra a chuva (mm/h) e a temperatura do bairro escolhido, classifica o risco e pode ser atualizado a qualquer momento pelo botão de atualizar. Em caso de chuva forte, o painel passa para Atenção ou Perigo.
 - **Página 404** quando o endereço não existe, e o menu destaca a página atual.
 - **Painel inicial**: alerta da leitura mais recente com orientação ao morador e resumo de leituras por estado.
 - **Histórico de leituras** com filtro por estado (Todos, Normal, Atenção, Perigo).
@@ -116,7 +116,7 @@ npm test          # roda os testes automatizados (Vitest)
 
 ## Testes automatizados
 
-Testes com **Vitest** e **React Testing Library** (ambiente jsdom), focados nas regras que mais importam para o morador:
+Testes com **Vitest** e **React Testing Library** (ambiente jsdom), com foco nas regras críticas para o morador:
 
 | Arquivo | O que verifica |
 |---|---|
@@ -125,7 +125,7 @@ Testes com **Vitest** e **React Testing Library** (ambiente jsdom), focados nas 
 | `src/hooks/useLeituras.test.tsx` | Resumo por estado, filtro e mensagem de erro quando a API falha (API simulada com `vi.mock`) |
 | `src/components/badgestatus/BadgeStatus.test.tsx` | Cor do selo de cada estado |
 
-Os testes de validação encontraram um caso real: um local preenchido só com espaços passava na validação. A regra agora ignora os espaços.
+Os testes identificaram e permitiram corrigir uma falha de validação: um local preenchido apenas com espaços era aceito.
 
 ## Integração contínua
 
@@ -153,9 +153,9 @@ Projeto publicado na Vercel: https://aqua-alert-vert.vercel.app
 2. Framework: **Vite** (detectado automaticamente). Clique em **Deploy**.
 3. O arquivo `vercel.json` faz as rotas (`/leituras`, `/sobre`...) funcionarem ao recarregar a página.
 
-## Minha participação
+## Responsabilidades
 
-Raphael dos Santos Benevides ficou responsável pelas disciplinas de Front-end Design e Web Development: desenvolvimento da aplicação React, integração com as APIs e versionamento do repositório.
+**Raphael dos Santos Benevides**: responsável pela aplicação em TypeScript e React, nas disciplinas de Front-end Design e Web Development, incluindo a integração com as APIs, os testes automatizados, a publicação e o versionamento do repositório.
 
 ## Uso de IA
 
